@@ -1,0 +1,23 @@
+{
+  "name": "ziwei-ios-offline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Offline Ziwei iOS app with native Keychain and URLSession bridge",
+  "scripts": {
+    "build:web": "node tools/build-web.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:bootstrap": "node --test tests/bootstrap.test.mjs && tsx --tsconfig tsconfig.json tests/preferences.test.ts",
+    "audit": "python3 tools/audit-public.py"
+  },
+  "dependencies": {
+    "react": "19.3.0", "react-dom": "19.3.0", "framer-motion": "11.18.2",
+    "iztro": "2.6.1", "lunar-javascript": "1.7.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2", "postcss": "8.5.28", "autoprefixer": "10.6.1",
+    "tsx": "4.23.15", "typescript": "5.9.3",
+    "@types/node": "20.19.43", "@types/react": "18.3.31", "@types/react-dom": "18.3.7"
+  }
+}

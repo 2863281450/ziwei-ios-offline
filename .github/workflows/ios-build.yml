@@ -1,0 +1,65 @@
+name: Build unsigned iPhone app
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    # A standard GitHub-hosted macOS runner, not a paid larger runner.
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked JavaScript dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Audit public source and validate web bridge
+        run: |
+          npm run audit
+          npm run typecheck
+          npm run test:bootstrap
+          npm run build:web
+      - name: Test Swift core with synthetic inputs only
+        run: swift test --package-path ios/Core
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate --spec ios/project.yml --project ios
+      - name: Build real iPhone binary without signing
+        run: |
+          xcodebuild -project ios/Ziwei.xcodeproj -scheme Ziwei -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=''
+          python3 tools/package-ipa.py build/device/Build/Products/Release-iphoneos/Ziwei.app
+      - name: Build and launch on an iPhone simulator
+        run: |
+          xcodebuild -project ios/Ziwei.xcodeproj -scheme Ziwei -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/simulator CODE_SIGNING_ALLOWED=NO
+          python3 tools/simulator-smoke.py build/simulator/Build/Products/Debug-iphonesimulator/Ziwei.app
+      - name: Upload unsigned IPA and simulator evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ziwei-unsigned-iphoneos
+          path: |
+            dist/*.ipa
+            dist/build-report.json
+            verification/simulator-*.png
+            verification/simulator-report.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Explain installation boundary
+        run: |
+          echo '## Unsigned real-device IPA' >> "$GITHUB_STEP_SUMMARY"
+          echo 'This is an iPhoneOS build, not a simulator package. It is NOT installable until signed and provisioned for your device. No Apple account, certificate, API key or personal chart is embedded.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'This workflow runs only when manually dispatched. Standard macOS runners for public repositories are free under GitHub Actions policy; artifacts expire after 7 days.' >> "$GITHUB_STEP_SUMMARY"

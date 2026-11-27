@@ -1,0 +1,56 @@
+name: Ziwei
+options:
+  bundleIdPrefix: org.local
+  deploymentTarget:
+    iOS: '16.0'
+  xcodeVersion: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: '16.0'
+    MARKETING_VERSION: '1.0.0'
+    CURRENT_PROJECT_VERSION: '1'
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: '$(inherited) DEBUG'
+    Release:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: '$(inherited)'
+packages:
+  ZiweiCore:
+    path: Core
+targets:
+  Ziwei:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Resources/Web
+        type: folder
+        buildPhase: resources
+      - path: Resources/web-bootstrap.js
+        buildPhase: resources
+      - path: Assets.xcassets
+        buildPhase: resources
+    info:
+      path: Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.local.ziweidoushu
+        PRODUCT_NAME: Ziwei
+        TARGETED_DEVICE_FAMILY: '1,2'
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - package: ZiweiCore
+schemes:
+  Ziwei:
+    build:
+      targets:
+        Ziwei: all
+    run:
+      config: Debug
+    archive:
+      config: Release

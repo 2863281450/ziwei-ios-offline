@@ -1,0 +1,180 @@
+{
+  "upstream": "https://github.com/Renhuai123/ziwei-doushu",
+  "sourceFiles": [
+    {
+      "path": "source/lib/ai-limits.ts",
+      "sha256": "6a191908e8ee2f389032e916eb00b657be8451675248afa348a476282bf97060"
+    },
+    {
+      "path": "source/lib/ai-models-client.ts",
+      "sha256": "16745beafc78285f591796b373decdd13851d9e71503990f2e414a50a5d5041c"
+    },
+    {
+      "path": "source/lib/ai-original-prompts.ts",
+      "sha256": "08292fbe6e64235ef5e585216b078772a5ed9ea5a42aca027d988c566cbf518d"
+    },
+    {
+      "path": "source/lib/ai-server/payload.ts",
+      "sha256": "44c7aceea4d9da4742ed02b98bac1cf0481ca7feda5246f62e69dc0748f8b0de"
+    },
+    {
+      "path": "source/lib/ai-server/security.ts",
+      "sha256": "e77b13425e9a431a889c40ebcde67075d7a668c07cd74b25fa2ed345886879d6"
+    },
+    {
+      "path": "source/lib/ai-stream.ts",
+      "sha256": "0e1374ed0c90ac0dc6de9b1c637cf84d83390b583e2bc0d2eac729594cc0df2c"
+    },
+    {
+      "path": "source/lib/ai-time-client.ts",
+      "sha256": "1e531ab61ead9ee783e0548446c672425c99623a682596a0d2420788c73bb07e"
+    },
+    {
+      "path": "source/lib/saved-charts.ts",
+      "sha256": "aa5728aef25c9c15d28fd52e0e23b5e64bfc20b0400a4f6fd305cb47ef6f2a12"
+    },
+    {
+      "path": "source/lib/ziwei/algorithm.ts",
+      "sha256": "4734d6491010af6c553ca9c43509edbce11318467270668ca73129522e558021"
+    },
+    {
+      "path": "source/lib/ziwei/annual-context.ts",
+      "sha256": "6f1756c5f5b582b8a93203fdad467dcf9a336a774bfaf361b6b21d480b30d216"
+    },
+    {
+      "path": "source/lib/ziwei/cities.ts",
+      "sha256": "b7e4f21774e7a48f5bd9bddc14b3b5eecf79c35a6be6de416f6ee141c98829d9"
+    },
+    {
+      "path": "source/lib/ziwei/constants.ts",
+      "sha256": "02f190b8e2718c202de239d57a7e26e0b7b8e1f5155ddce1dbfe92ca1d6eec4e"
+    },
+    {
+      "path": "source/lib/ziwei/lunar-javascript.d.ts",
+      "sha256": "507e9f20c4dc835dacede0354271500582d22071fd65d9a7e6c5396cdc58861d"
+    },
+    {
+      "path": "source/lib/ziwei/school-config.ts",
+      "sha256": "cf1cb62502001c609a05d8386048d5cc23ea07fb24a21f2dd9dae0dec210d46f"
+    },
+    {
+      "path": "source/lib/ziwei/school-data.ts",
+      "sha256": "029dc0b4491eecbcefa47002bae9bd2745260ff92d4f9765bd50ed8e4f851bd1"
+    },
+    {
+      "path": "source/lib/ziwei/school-tables.generated.ts",
+      "sha256": "182a255d0121cd4f5f692ad2b29780c3fa36f3e1861768062c3b89b31fca196c"
+    },
+    {
+      "path": "source/lib/ziwei/share.ts",
+      "sha256": "573033f80a7eefc8660716fd22533c117461c5ad58695806fa8dc9f3263b81ce"
+    },
+    {
+      "path": "source/lib/ziwei/shier-shen.ts",
+      "sha256": "1ea6c4d27298ea776f8ddac5212ca41c9832f1eccc8450d2cb109080d9ae0b0e"
+    },
+    {
+      "path": "source/lib/ziwei/sihua.ts",
+      "sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+    },
+    {
+      "path": "source/lib/ziwei/true-solar-time.ts",
+      "sha256": "a8aead8de5eb62db55eb10fa3a0e4d264e96ca483752d2127f5391609a0dcddf"
+    },
+    {
+      "path": "source/lib/ziwei/types.ts",
+      "sha256": "0882bb94110b5a28c7c6273a394a09dd2baae3f9ca38358b7f6fa53793af8fce"
+    },
+    {
+      "path": "source/lib/ziwei/yunxian-context.ts",
+      "sha256": "81d7d55a34d885d4a07e2027a27f4ff3944b28baa054b0c58cd88c8741c3207b"
+    },
+    {
+      "path": "web/ios/App.tsx",
+      "sha256": "254e53a7ed42a5eb0cbf7c7f06ec15031cd7e69079e5a81fd24ebe2918b0cdc6"
+    },
+    {
+      "path": "web/ios/IosBirthForm.tsx",
+      "sha256": "0b3c6ccd6743eba9ea4d2438df04be2c403ce125cbf8366209487c378bcb74a3"
+    },
+    {
+      "path": "web/ios/IosSettings.tsx",
+      "sha256": "ae5427ea97924ba249b46a0f586eab6111fad59a63bc3d5fe3912c48c8152d0e"
+    },
+    {
+      "path": "web/ios/IosInsight.tsx",
+      "sha256": "cddd388cf3cd45df7f52adcddd83ce1321e7a19e044137c7d657b8c8c705adb8"
+    },
+    {
+      "path": "web/ios/IosChart.tsx",
+      "sha256": "7bd3f7dd3a972699b78ebd0965eb9fc7afc28dbb3aaeca78c77a1f8871d95bfc"
+    },
+    {
+      "path": "web/ios/IosLibrary.tsx",
+      "sha256": "2676b016bb0f28999b2d3e48f6246b0144932c08806ed0ecdb91af0f4c08d4bd"
+    },
+    {
+      "path": "web/ios/ui.tsx",
+      "sha256": "8f249870392bc58ab6e487fce105cf57dc8acd3f9a4270dad141fe5655e50371"
+    },
+    {
+      "path": "web/ios/preferences.tsx",
+      "sha256": "736d91ce05ef74a8a64a07cb8f8425b933c68355c44eb4e8d42b401c04d06b96"
+    },
+    {
+      "path": "web/ios/contracts.ts",
+      "sha256": "1de8b03796a50849bb125da115798d7496c13288d16d6c29fa896e0413eace7d"
+    },
+    {
+      "path": "web/ios/ios.css",
+      "sha256": "a8782211db378d78cdc137f5033f14e2221de8d134ee50afd5fe00894516c536"
+    },
+    {
+      "path": "web/ios/forms.css",
+      "sha256": "81afc8bd7477e09471f2f8ec8bcec8f7a9515bf23b6a365a79ae85f97be37c18"
+    },
+    {
+      "path": "web/ios/insight.css",
+      "sha256": "af3a7b8913b5df50b040f519f86a402ffeb4a55b14cba1f2a71b8c3d7417069b"
+    },
+    {
+      "path": "web/native-api.ts",
+      "sha256": "28d1b01dc8110e0907345a43aaf9b1846dce62ce90b8bcd5e71b42755b0eee32"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c0214b387494be5b7a6d3e7bf62897e43dd425c2b77f42e20925029252275be4"
+    },
+    {
+      "path": "source/components/BirthForm.ts",
+      "sha256": "d4597b0fb0da4ea5f9158ccbb42c159403b486a5d71fbb31fbe074e8beb5a719"
+    },
+    {
+      "path": "source/licenses/React.txt",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "source/licenses/ReactDOM.txt",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "source/licenses/Framer-Motion.txt",
+      "sha256": "5ff46083b88563822b0560dd6221ab89d2f74bc97a52d4c97a75020fd62c6f32"
+    },
+    {
+      "path": "source/licenses/lunar-javascript.txt",
+      "sha256": "d9210caf1844dcf410095cea464b79800aad30dbd49df092076b9f0ddc015404"
+    },
+    {
+      "path": "source/licenses/iztro.txt",
+      "sha256": "e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36"
+    }
+  ],
+  "excludes": [
+    ".local",
+    "API keys",
+    "saved charts",
+    "Android signing identity",
+    "DSH config"
+  ]
+}

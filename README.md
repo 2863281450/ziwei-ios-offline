@@ -1,0 +1,71 @@
+# 紫微排盘 · iPhone 离线独立版
+
+真正的 iOS 应用工程：UIKit + WKWebView 本机容器、内置 React 排盘页面与引擎、原生 URLSession AI 网络、Keychain 密钥存储。不是依赖网页服务器的快捷方式，也不需要 Android、Ubuntu 或 DSH 常驻。
+
+## 先分清：构建不等于安装
+
+- 此仓库提供**未签名的 iPhoneOS IPA 构建**，不是模拟器安装包。
+- **未签名 IPA 无法直接安装到普通 iPhone。** 还需与你的设备和账户匹配的签名与描述文件；不要把源代码 ZIP 当作 IPA。
+- 免费个人开发签名有期限和设备/功能限制；TestFlight / App Store 通常需要 Apple Developer Program。会员费用与签名服务不包含在免费云构建中，审核也不保证通过。
+- 本项目不需要你把 Apple ID 密码、证书、私钥、模型 API Key 或命盘上传到 GitHub。
+
+## 没有 Mac：GitHub 免费云构建
+
+1. 将这份**安全源码**上传到自己的公开仓库，保持根目录结构不变。
+2. 在仓库的 Actions 里启用工作流，选择 **Build unsigned iPhone app → Run workflow**。
+3. 等待 Node/Swift 核心测试、iPhoneOS 构建和 iPhone 模拟器两阶段检查通过。
+4. 在该次运行的 Artifacts 下载 **Ziwei-unsigned-iphoneos**；解压后有未签名 IPA、构建报告与模拟器截图。
+5. 签名安装另行处理。保持相同 Bundle ID 与签名团队，避免更新时变成另一个应用。
+
+工作流只允许手动触发，不定时运行、不在 push/PR 自动构建；使用标准 `macos-15`，没有付费 larger runner，也不申请 Apple 凭据。构建产物保留 7 天。公开仓库标准 runner 的免费政策和存储限额以 [GitHub 官方说明](https://docs.github.com/en/billing/concepts/product-billing/github-actions)为准；[Apple 会员说明](https://developer.apple.com/programs/whats-included/)另计。
+
+## 日常使用
+
+- 排盘、宫位详情、本命/大限/流年、命盘库均可离线使用。
+- 首次安装 iOS 版时，AI Key 需在应用里填写；安卓和浏览器的存盘不会自动同步到 iPhone。
+- AI 需要联网并可能产生模型服务商费用；默认上限 4096 tokens，必须明确同意和点击发送，不自动生成、重试或续写。
+- 命盘里的姓名、原始出生日期时间与地点在发送前删减；你主动写在问题里的文字会原样发送，不要输入不希望上传的资料。
+- 只有公开的原版主题/宫位/四化提问模板；作者未公开的商业系统提示词不能复刻。
+- 传统命理解读仅供文化学习和娱乐，不是事实预测、医疗或投资依据。
+
+## 安全设计
+
+- API Key 使用非同步、仅本设备的 iOS Keychain 项目，绑定服务来源和安装身份；不回显、不放入网页存储或 IPA。
+- 首次安装会处理卸载后残留的本应用旧 Keychain 项目；正常更新保留配置。存储损坏/锁定不会被误判为新安装并自动重置。
+- 页面只加载自带 `ziwei-local://app/` 资源，CSP 禁止直接联网、远程脚本和子 frame；原生桥验证主 frame、本机来源、动作和大小。
+- 自定义 scheme 不依赖 WebKit 的 localStorage 实现：同步文档化 prompt 桥只允许命盘/外观两个键，写入受保护、排除备份的本机原子文件；读写失败不降级为假存盘。
+- 网络采用系统 TLS 校验、禁重定向/自动重试，限制并发与时间，错误不回显服务商原始响应。非 loopback 必须 HTTPS；本地 HTTP 的 ATS 表现仍应在目标系统验证。
+- 没有广告、统计、远程配置或跟踪 SDK；不读取 DSH 配置、真实存盘或原安卓签名。
+- 卸载/清除应用会丢失本机存盘；没有云同步。不要通过清除数据来排查存储错误。
+
+## Mac 上自行构建
+
+需要 Xcode 16 或更新版本、Node 22、XcodeGen，最低 iOS 16。
+
+```bash
+npm ci --ignore-scripts --no-audit --no-fund
+npm run audit
+npm run typecheck
+npm run test:bootstrap
+npm run build:web
+swift test --package-path ios/Core
+brew install xcodegen
+xcodegen generate --spec ios/project.yml --project ios
+open ios/Ziwei.xcodeproj
+```
+
+在 Xcode 选择自己的签名团队和 iPhone。云端不填写 Development Team，不嵌入证书或描述文件。
+
+## 验证边界
+
+Linux 可验证：安全源码清单、TypeScript、离线前端打包与 bootstrap 假原生测试。Swift/Core、UIKit/WK、Keychain 和真实 iPhoneOS 产物必须看 macOS 构建结果；没有运行的步骤不会标成通过。
+
+模拟器检查仅在 DEBUG 且显式传入 `--ci-smoke-home` / `--ci-smoke-chart` 时启用，用明确标注的虚构 CI_SAMPLE：检查真实 WK DOM、本机无密钥配置、原子存盘回读，以及重启恢复十二宫。Release 完全排除这段探针和样本，不调用真实付费模型。
+
+界面采用 iOS 风格，不代表所有控件都以 SwiftUI 重写；系统键盘、触感、字号与签名安装行为由实际 iPhone 决定。
+
+## 来源与许可
+
+基于 [Renhuai123/ziwei-doushu](https://github.com/Renhuai123/ziwei-doushu)，MIT 许可；白名单客户端源码快照可独立构建，不需要原安卓目录。原版模板和排盘算法保持，不打包原站私有后端。
+
+React、ReactDOM、Framer Motion、iztro、lunar-javascript 的许可随工程及 App 内资源提供；图标为原创，未打包 Apple 字体或 SF Symbols。设计参考 [Apple 材质](https://developer.apple.com/design/human-interface-guidelines/materials)和[动效指南](https://developer.apple.com/design/human-interface-guidelines/motion)。
