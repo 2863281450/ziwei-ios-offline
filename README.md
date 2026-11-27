@@ -1,6 +1,28 @@
-# 紫微排盘 · iPhone 离线独立版
+# 紫微排盘 · iPhone 应用与免签网页版
 
-真正的 iOS 应用工程：UIKit + WKWebView 本机容器、内置 React 排盘页面与引擎、原生 URLSession AI 网络、Keychain 密钥存储。不是依赖网页服务器的快捷方式，也不需要 Android、Ubuntu 或 DSH 常驻。
+## Safari / 主屏幕网页版
+
+部署入口：[紫微排盘网页版](https://2863281450.github.io/ziwei-ios-offline/)。首次部署需手动运行 **Deploy iPhone Web PWA** 工作流。
+
+- 用 iPhone 的 Safari 打开，在分享菜单选择「添加到主屏幕」；无需 Apple 开发者账号、签名、数据线或电脑。
+- 首次联网打开并完成静态资源缓存后，可以离线排盘和读取本浏览器存盘；**AI 始终需要联网**，不是离线模型。
+- 网页版 Key **仅在当前网页会话内存中使用**，不写入 localStorage、IndexedDB、Service Worker 缓存或 GitHub；刷新或结束会话后需重新填写。只有 API 地址、模型和 token 上限可作为公共配置保存在本浏览器。这不是原生 Keychain。
+- API 仅支持 HTTPS，浏览器直连你选择的兼容服务。服务商必须允许本站 Origin 的 CORS 请求；跨域失败不会使用公共代理或自动重试，请联系服务商或换支持浏览器的服务。
+- 命盘保存在此浏览器本地，没有本程序的云同步。清除 Safari 网站数据、隐私模式结束或系统回收可能导致丢失；原生应用、Safari 和主屏幕网页 App 的存储不保证互通。建议先添加主屏幕后在其中存盘。
+- 页面更新不会强制刷新正在编辑的表单或解读，亦不清存盘。托管平台会收到正常的静态网页访问请求；本程序不把命盘/Key 打进公开网页或仓库。
+
+```bash
+npm ci --ignore-scripts --no-audit --no-fund
+npm run typecheck:pwa
+npm run test:pwa
+npm run build:pwa
+```
+
+以下是保留的原生 iOS 版说明。两种入口不能混淆：PWA 不需要签名，原生 IPA 仍需要。
+
+## 原生 iOS 工程
+
+UIKit + WKWebView 本机容器、内置 React 排盘页面与引擎、原生 URLSession AI 网络、Keychain 密钥存储。不是依赖网页服务器的快捷方式，也不需要 Android、Ubuntu 或 DSH 常驻。
 
 ## 先分清：构建不等于安装
 

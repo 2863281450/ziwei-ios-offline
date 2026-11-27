@@ -1,0 +1,59 @@
+/* PWA-only adjustments. Native UI and resources are never modified by this sheet. */
+.pwa-document { min-height: 100%; }
+.pwa-document .ios-navbar {
+  height: calc(66px + env(safe-area-inset-top));
+  padding-top: calc(8px + env(safe-area-inset-top));
+}
+.pwa-help-toggle {
+  position: fixed;
+  top: calc(11px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  max-width: 110px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--ios-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.pwa-help-toggle:active { background: var(--ios-fill); }
+.pwa-help-toggle:focus-visible { outline: 2px solid var(--ios-accent); outline-offset: -2px; }
+.pwa-update-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ios-accent); }
+.pwa-info-section { margin: 0 0 23px; }
+.pwa-info-section h3 { font-size: 16px; margin: 0 0 9px; color: var(--ios-text); font-weight: 650; }
+.pwa-info-section p,
+.pwa-info-section li { font-size: 13px; line-height: 1.85; color: var(--ios-secondary); }
+.pwa-info-section p + p { margin-top: 9px; }
+.pwa-info-section ol { padding-left: 22px; margin: 0; }
+.pwa-info-section li { padding-left: 2px; margin-bottom: 3px; }
+.pwa-update-note { padding: 14px 16px; background: var(--ios-accent-soft); color: var(--ios-text); border-radius: 17px; font-size: 13px; line-height: 1.8; margin: 4px 0 17px; }
+.pwa-licenses { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--ios-accent); }
+.pwa-document .ios-app[data-tab='insight'] { height: var(--pwa-viewport-height, 100dvh); }
+.pwa-document .ios-app[data-tab='insight'] main {
+  height: calc(var(--pwa-viewport-height, 100dvh) - 166px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+.pwa-document .ios-sheet { max-height: calc(var(--pwa-viewport-height, 100dvh) - 20px); }
+.pwa-document[data-pwa-keyboard='true'] .pwa-help-toggle { visibility: hidden; }
+.pwa-document[data-pwa-keyboard='true'] .ios-tabbar { opacity: 0; pointer-events: none; }
+.pwa-document[data-pwa-keyboard='true'] .ios-app[data-tab='insight'] main,
+.pwa-document .ios-app[data-tab='insight'][data-keyboard='true'] main {
+  height: calc(var(--pwa-viewport-height, 100dvh) - 66px - env(safe-area-inset-top));
+}
+.pwa-document[data-pwa-keyboard='true'] .ios-app[data-tab='insight'] main > .ios-page:first-child,
+.pwa-document[data-pwa-keyboard='true'] .ios-insight-header,
+.pwa-document[data-pwa-keyboard='true'] .ios-insight-privacy:not([open]) { display: none; }
+@media (min-width: 1100px) {
+  .pwa-help-toggle { left: calc(50% + 160px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pwa-document .pwa-help-toggle { transition: none; }
+}

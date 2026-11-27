@@ -7,6 +7,9 @@
   "description": "Offline Ziwei iOS app with native Keychain and URLSession bridge",
   "scripts": {
     "build:web": "node tools/build-web.mjs",
+    "build:pwa": "node tools/build-pwa.mjs",
+    "typecheck:pwa": "tsc --noEmit -p tsconfig.pwa.json",
+    "test:pwa": "tsx --tsconfig tsconfig.pwa.json pwa/backend.test.ts && node --test pwa/sw.test.mjs",
     "typecheck": "tsc --noEmit",
     "test:bootstrap": "node --test tests/bootstrap.test.mjs && tsx --tsconfig tsconfig.json tests/preferences.test.ts",
     "audit": "python3 tools/audit-public.py"
