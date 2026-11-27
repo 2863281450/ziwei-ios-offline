@@ -31,7 +31,7 @@ final class LocalStore {
             try FileManager.default.createDirectory(at: self.directory, withIntermediateDirectories: true,
                 attributes: [.posixPermissions: 0o700, .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
             try checkDirectory()
-            try FileManager.default.setAttributes([.posixPermissions: 0o700, .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], atPath: self.directory.path)
+            try FileManager.default.setAttributes([.posixPermissions: 0o700, .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: self.directory.path)
             var excluded = self.directory
             var values = URLResourceValues()
             values.isExcludedFromBackup = true
@@ -110,7 +110,7 @@ final class LocalStore {
             let data = try JSONSerialization.data(withJSONObject: ["version": 1, "values": values], options: [.sortedKeys])
             // Protected temporary file + atomic replacement: no partial JSON file on interruption.
             try data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
-            try FileManager.default.setAttributes([.posixPermissions: 0o600, .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], atPath: file.path)
+            try FileManager.default.setAttributes([.posixPermissions: 0o600, .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: file.path)
             var excluded = file
             var resources = URLResourceValues()
             resources.isExcludedFromBackup = true
