@@ -7,6 +7,8 @@ app=Path(sys.argv[1]).resolve()
 assert app.is_dir() and app.name=='Ziwei.app'
 info=plistlib.loads((app/'Info.plist').read_bytes())
 assert info['CFBundleIdentifier']=='org.local.ziweidoushu'
+assert info['CFBundleShortVersionString']==json.loads((ROOT/'package.json').read_text())['version']
+assert 'UILaunchScreen' in info,'Missing launch configuration would cause legacy letterboxing'
 assert 'iPhoneOS' in info.get('CFBundleSupportedPlatforms',[]),'Refusing simulator application'
 for name in ['index.html','app.js','app.css','notices.txt']:
     assert (app/'Web'/name).is_file(),'Bundled offline file missing: '+name

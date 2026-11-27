@@ -194,7 +194,7 @@ private extension WebContainer {
     }
     func writeSmokeReport(phase: String, ok: Bool, reason: String? = nil) {
         guard ["home", "chart"].contains(phase), let directory = try? Self.applicationDirectory() else { return }
-        let reasons: Set<String> = ["native-initialization-failed", "local-store-initialization-failed", "keychain-initialization-failed", "bootstrap-resource-missing", "wk-check-failed", "dom-not-ready", "bridge-unavailable", "settings-check-failed", "storage-not-ready", "sample-store-not-empty", "sample-roundtrip-failed", "chart-restore-failed", "unexpected-failure"]
+        let reasons: Set<String> = ["native-initialization-failed", "local-store-initialization-failed", "keychain-initialization-failed", "bootstrap-resource-missing", "viewport-compatibility-mode", "wk-check-failed", "dom-not-ready", "bridge-unavailable", "settings-check-failed", "storage-not-ready", "sample-store-not-empty", "sample-roundtrip-failed", "chart-restore-failed", "unexpected-failure"]
         var value: [String: Any] = ["ok": ok, "phase": phase]
         if !ok {
             let safeReason = reason ?? "wk-check-failed"
@@ -212,6 +212,7 @@ private extension WebContainer {
         try {
           for(let i=0;i<180&&!document.querySelector('.ios-app nav');i++) await new Promise(r=>requestAnimationFrame(r));
           if(!document.querySelector('.ios-app')||!document.querySelector('nav')) return fail('dom-not-ready');
+          if(window.innerWidth<360||window.innerHeight<600) return fail('viewport-compatibility-mode');
           if(!window.ZiweiNative||typeof window.__ziweiNativeDispatch!=='function') return fail('bridge-unavailable');
           if(window.__ziweiLocalStorageReady!==true) return fail('storage-not-ready');
           const response=await Promise.race([fetch('/api/ai-settings'),new Promise((_,reject)=>setTimeout(()=>reject(new Error()),5000))]);
@@ -234,7 +235,14 @@ private extension WebContainer {
             const restored=JSON.parse(window.localStorage.getItem(key));
             if(document.querySelectorAll('.ios-chart-grid .ios-palace').length!==12||restored.activeId!=='ci-sample-v1'||restored.records[0].formData.clockHour!=='08') return fail('chart-restore-failed');
           }
-          return {ok:true,phase};
+          if(document.fonts) await document.fonts.ready;
+          await new Promise(resolve=>setTimeout(resolve,650));
+          if(phase==='chart') {
+            const grid=document.querySelector('.ios-chart-grid');
+            window.scrollTo({top:Math.max(0,grid.getBoundingClientRect().top+window.scrollY-76),behavior:'auto'});
+          }
+          await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+          return {ok:true,phase,viewport:{width:window.innerWidth,height:window.innerHeight}};
         } catch (_) { return fail('unexpected-failure'); }
         """#
         webView.callAsyncJavaScript(script, arguments: ["phase": phase], in: nil, in: .page) { [weak self] result in

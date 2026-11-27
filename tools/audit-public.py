@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail closed on anything outside the public source allowlist. Never inspect external credential stores."""
 from pathlib import Path
-import os,re,json,hashlib
+import os,re,json,hashlib,plistlib
 ROOT=Path(__file__).resolve().parents[1]
 SKIP_DIRS={'.git','node_modules','build','dist','verification','.build','.swiftpm','__pycache__'}
 ROOT_FILES={'package.json','package-lock.json','tsconfig.json','LICENSE','README.md','.gitignore'}
@@ -42,6 +42,10 @@ def audit():
     assert 'secrets.' not in workflow and 'CODE_SIGNING_ALLOWED=NO' in workflow
     package=json.loads((ROOT/'package.json').read_text())
     assert package['private'] is True
+    info=plistlib.loads((ROOT/'ios/Info.plist').read_bytes())
+    project=(ROOT/'ios/project.yml').read_text()
+    assert info['CFBundleShortVersionString']==package['version'] and 'UILaunchScreen' in info
+    assert 'INFOPLIST_FILE: Info.plist' in project and not re.search(r'^\s+info:',project,re.M),'Do not let XcodeGen overwrite the maintained launch/privacy Info.plist'
     return {'publicFileCount':len(files),'privateFilesIncluded':False,'appleCredentialsRequiredForUnsignedBuild':False,'realAIRequests':0,'manualStandardMacOSRunner':True,'files':[{'path':path.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()} for path in files]}
 if __name__=='__main__':
     result=audit();print('Public source audit passed:',result['publicFileCount'],'files; no credential/build/profile paths or token-like literals detected.')
