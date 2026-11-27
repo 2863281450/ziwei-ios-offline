@@ -24,10 +24,14 @@ final class WebContainer: UIViewController, WKNavigationDelegate, WKUIDelegate {
     @objc private func openLocalApp() {
         tearDown()
         errorView?.removeFromSuperview(); errorView = nil
+        var initializationStage = "native-initialization-failed"
         do {
             let directory = try Self.applicationDirectory()
+            initializationStage = "local-store-initialization-failed"
             let local = try LocalStore(directory: directory)
+            initializationStage = "keychain-initialization-failed"
             let config = try ConfigStore(directory: directory)
+            initializationStage = "bootstrap-resource-missing"
             guard let resourceRoot = Bundle.main.resourceURL else { throw LocalStore.Failure.unavailable }
             let webRoot = resourceRoot.appendingPathComponent("Web", isDirectory: true)
             guard let bootstrapURL = Bundle.main.url(forResource: "web-bootstrap", withExtension: "js"),
@@ -69,7 +73,7 @@ final class WebContainer: UIViewController, WKNavigationDelegate, WKUIDelegate {
             NSLayoutConstraint.activate([indicator.centerXAnchor.constraint(equalTo: view.centerXAnchor), indicator.centerYAnchor.constraint(equalTo: view.centerYAnchor)])
             loading = indicator; indicator.startAnimating()
             web.load(URLRequest(url: LocalOrigin.startURL, cachePolicy: .reloadIgnoringLocalCacheData))
-        } catch { showStaticError() }
+        } catch { showStaticError(reason: initializationStage) }
     }
 
     static func applicationDirectory() throws -> URL {
@@ -85,7 +89,7 @@ final class WebContainer: UIViewController, WKNavigationDelegate, WKUIDelegate {
         webView?.removeFromSuperview(); loading?.removeFromSuperview()
         bridge = nil; webView = nil; schemeHandler = nil; store = nil; messageProxy = nil; loading = nil
     }
-    private func showStaticError() {
+    private func showStaticError(reason: String = "native-initialization-failed") {
         tearDown()
         guard errorView == nil else { return }
         let title = UILabel()
@@ -106,7 +110,7 @@ final class WebContainer: UIViewController, WKNavigationDelegate, WKUIDelegate {
         NSLayoutConstraint.activate([stack.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 28), stack.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -28), stack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor)])
         errorView = stack
         #if DEBUG
-        reportSmokeFailureIfNeeded(reason: "native-initialization-failed")
+        reportSmokeFailureIfNeeded(reason: reason)
         #endif
     }
     deinit {
@@ -190,7 +194,7 @@ private extension WebContainer {
     }
     func writeSmokeReport(phase: String, ok: Bool, reason: String? = nil) {
         guard ["home", "chart"].contains(phase), let directory = try? Self.applicationDirectory() else { return }
-        let reasons: Set<String> = ["native-initialization-failed", "wk-check-failed", "dom-not-ready", "bridge-unavailable", "settings-check-failed", "storage-not-ready", "sample-store-not-empty", "sample-roundtrip-failed", "chart-restore-failed", "unexpected-failure"]
+        let reasons: Set<String> = ["native-initialization-failed", "local-store-initialization-failed", "keychain-initialization-failed", "bootstrap-resource-missing", "wk-check-failed", "dom-not-ready", "bridge-unavailable", "settings-check-failed", "storage-not-ready", "sample-store-not-empty", "sample-roundtrip-failed", "chart-restore-failed", "unexpected-failure"]
         var value: [String: Any] = ["ok": ok, "phase": phase]
         if !ok {
             let safeReason = reason ?? "wk-check-failed"

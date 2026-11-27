@@ -45,7 +45,7 @@ jobs:
         run: |
           xcodebuild -project ios/Ziwei.xcodeproj -scheme Ziwei -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build/simulator CODE_SIGNING_ALLOWED=NO
+            -derivedDataPath build/simulator CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY='-'
           python3 tools/simulator-smoke.py build/simulator/Build/Products/Debug-iphonesimulator/Ziwei.app
       - name: Upload unsigned IPA and simulator evidence
         uses: actions/upload-artifact@v4
@@ -58,6 +58,16 @@ jobs:
             verification/simulator-report.json
           if-no-files-found: error
           retention-days: 7
+      - name: Upload simulator diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ziwei-simulator-diagnostics
+          path: |
+            verification/simulator-*.png
+            verification/simulator-report.json
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Explain installation boundary
         run: |
           echo '## Unsigned real-device IPA' >> "$GITHUB_STEP_SUMMARY"

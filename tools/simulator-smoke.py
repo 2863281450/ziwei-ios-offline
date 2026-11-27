@@ -38,6 +38,9 @@ try:
         sim('terminate',udid,'org.local.ziweidoushu')
     report['passed']=True
 finally:
+    if not report.get('passed',False):
+        try:sim('io',udid,'screenshot',output/'simulator-failure.png')
+        except subprocess.CalledProcessError:pass
     (output/'simulator-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     try:sim('shutdown',udid)
     except subprocess.CalledProcessError:pass
