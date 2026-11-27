@@ -58,7 +58,9 @@ open ios/Ziwei.xcodeproj
 
 ## 验证边界
 
-Linux 可验证：安全源码清单、TypeScript、离线前端打包与 bootstrap 假原生测试。Swift/Core、UIKit/WK、Keychain 和真实 iPhoneOS 产物必须看 macOS 构建结果；没有运行的步骤不会标成通过。
+已实际通过 [macOS 云端验收](https://github.com/2863281450/ziwei-ios-offline/actions/runs/45946110319)：公开源码审查、TypeScript、15 组 bootstrap/外观测试、Swift Core 测试、Release iPhoneOS arm64 编译，以及 iPhone 17 Pro / iOS 26.2 模拟器的真实 WK 启动、存盘回读和重启恢复十二宫。已人工查看模拟器截图，确认全屏显示、非旧机型黑边兼容模式。
+
+交付物仍是未签名 IPA，未在真实 iPhone 安装，也没有调用真实付费模型。真实设备的签名、锁屏 Keychain、触感及模型服务连通性仍需由使用者验证。
 
 模拟器检查仅在 DEBUG 且显式传入 `--ci-smoke-home` / `--ci-smoke-chart` 时启用，用明确标注的虚构 CI_SAMPLE：检查真实 WK DOM、本机无密钥配置、原子存盘回读，以及重启恢复十二宫。Release 完全排除这段探针和样本，不调用真实付费模型。
 
