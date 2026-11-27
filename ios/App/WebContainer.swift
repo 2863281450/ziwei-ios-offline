@@ -233,7 +233,7 @@ private extension WebContainer {
           return {ok:true,phase};
         } catch (_) { return fail('unexpected-failure'); }
         """#
-        webView.callAsyncJavaScript(script, arguments: ["phase": phase], in: nil, contentWorld: .page) { [weak self] result in
+        webView.callAsyncJavaScript(script, arguments: ["phase": phase], in: nil, in: .page) { [weak self] result in
             switch result {
             case .success(let output):
                 let value = output as? [String: Any]
