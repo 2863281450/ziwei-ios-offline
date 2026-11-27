@@ -18,6 +18,8 @@ npm run test:pwa
 npm run build:pwa
 ```
 
+网页版已通过 [Pages 发布工作流](https://github.com/2863281450/ziwei-ios-offline/actions/runs/45956671639)、702 项全假数据 AI 桥回归及 14 组 SW/入口检查。已在真实 HTTPS 地址上用隔离浏览器验证 430px/320px 布局、假服务商流式输出、明确发送同意、4096 预算、姓名删减、Key 不入存储、键盘高度、返回网页清 Key 但保留输入草稿，以及真实 Service Worker 断网刷新后恢复十二宫与原始时分。未读取用户真实资料、未调用真实付费模型，也未声称已在用户 iPhone 上安装；真实 Safari/服务商仍需使用者验证。
+
 以下是保留的原生 iOS 版说明。两种入口不能混淆：PWA 不需要签名，原生 IPA 仍需要。
 
 ## 原生 iOS 工程

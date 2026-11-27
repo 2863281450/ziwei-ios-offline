@@ -52,6 +52,16 @@ try{
  assert.equal(chatBodies[0].messages.at(-1).content,'仅作网页界面测试');assert(!JSON.stringify(chatBodies[0]).includes('网页界面示例'));
  await page.screenshot({path:path.join(output,'insight-light.png')});
  report.checks.push('fake-provider browser stream, explicit consent, original question, private name stripped, cap4096, Key absent from storage');
+ await page.setViewportSize({width:430,height:520});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ const send=await page.getByRole('button',{name:'发送解读问题',exact:true}).boundingBox();assert(send&&send.y+send.height<=520);
+ await page.setViewportSize({width:430,height:932});
+ report.checks.push('keyboard-size viewport keeps send control above the screen edge');
+ await page.getByRole('button',{name:'命盘',exact:true}).click();
+ await page.getByRole('button',{name:'修改',exact:true}).click();await page.getByLabel('称呼（可选）').fill('网页返回时保留的草稿');
+ await page.evaluate(()=>{window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));});
+ assert.equal(await page.getByLabel('称呼（可选）').inputValue(),'网页返回时保留的草稿');
+ await page.getByRole('button',{name:'设置',exact:true}).click();await page.getByText('未配置',{exact:true}).waitFor();assert.equal(await page.getByLabel('API Key',{exact:true}).inputValue(),'');
+ assert.equal(chatBodies.length,1);report.checks.push('BFCache lifecycle forgets credential and refreshes AI state without dropping the chart edit draft');
  await page.getByRole('button',{name:'命盘',exact:true}).click();
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await page.reload({waitUntil:'networkidle'});await page.locator('.ios-chart-grid').waitFor();
